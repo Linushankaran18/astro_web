@@ -1,4 +1,5 @@
 import React from 'react'
+import { contact, socialLinks } from '../config/contact';
 
 
 const FacebookIcon = () => (
@@ -57,6 +58,14 @@ const MailIcon = () => (
   </svg>
 );
 
+const socials = [
+  { label: 'Facebook', href: socialLinks.facebook, Icon: FacebookIcon },
+  { label: 'Instagram', href: socialLinks.instagram, Icon: InstagramIcon },
+  { label: 'LinkedIn', href: socialLinks.linkedin, Icon: LinkedinIcon },
+  { label: 'TikTok', href: socialLinks.tiktok, Icon: TikTokIcon },
+  { label: 'WhatsApp', href: contact.whatsappHref, Icon: MessageSquareIcon },
+].filter((social) => social.href);
+
 const Footer = () => {
   return (
     <footer className="bg-gray-900 text-white">
@@ -71,21 +80,18 @@ const Footer = () => {
               Your trusted partner for visa consultation, air ticketing, and tourism services worldwide.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors duration-300">
-                <FacebookIcon />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors duration-300">
-                <InstagramIcon />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors duration-300">
-                <LinkedinIcon />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors duration-300">
-                <TikTokIcon />
-              </a>
-              <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors duration-300">
-                <MessageSquareIcon />
-              </a>
+              {socials.map(({ label, href, Icon }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Astro Trend on ${label}`}
+                  className="text-gray-400 hover:text-blue-400 transition-colors duration-300"
+                >
+                  <Icon />
+                </a>
+              ))}
             </div>
           </div>
           
@@ -123,11 +129,11 @@ const Footer = () => {
               </li>
               <li className="flex items-center">
                 <PhoneIcon />
-                <span>+94 77 226 6889</span>
+                <a href={contact.phoneHref} className="hover:text-blue-400 transition-colors duration-300">{contact.phone}</a>
               </li>
               <li className="flex items-center">
                 <MailIcon />
-                <span>info@astros.lk</span>
+                <a href={contact.emailHref} className="hover:text-blue-400 transition-colors duration-300">{contact.email}</a>
               </li>
             </ul>
           </div>
@@ -149,9 +155,15 @@ const Footer = () => {
       
       {/* Live Chat Button */}
       <div className="fixed bottom-6 right-6 z-50">
-        <button className="bg-blue-600 hover:bg-blue-700 text-white rounded-full p-4 shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110">
+        <a
+          href={contact.whatsappHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Chat with Astro Trend on WhatsApp"
+          className="bg-blue-600 hover:bg-blue-700 text-white rounded-full p-4 shadow-lg flex items-center justify-center transition-all duration-300 hover:scale-110"
+        >
           <MessageSquareIcon />
-        </button>
+        </a>
       </div>
     </footer>
   )
