@@ -1,10 +1,11 @@
 import React from 'react'
 import { MapPin, Phone, GraduationCap, Globe, Award } from 'lucide-react'
+import { contact } from '../config/contact'
 
 interface ContactInfoProps {
   icon: React.ReactNode;
   title: string;
-  details: string;
+  details: React.ReactNode;
 }
 
 const ContactInfo: React.FC<ContactInfoProps> = ({ icon, title, details }) => {
@@ -191,7 +192,13 @@ const Contact = () => {
                   <ContactInfo 
                     icon={<Phone className="h-6 w-6" />}
                     title="Contact Us"
-                    details="+94 77 226 6889 | info@astros.lk"
+                    details={
+                      <>
+                        <a href={contact.phoneHref} className="hover:underline">{contact.phone}</a>
+                        {' | '}
+                        <a href={contact.emailHref} className="hover:underline">{contact.email}</a>
+                      </>
+                    }
                   />
                 </div>
                 
